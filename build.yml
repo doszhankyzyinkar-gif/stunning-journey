@@ -1,0 +1,31 @@
+name: Build Web Project
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository кодын алу
+        uses: actions/checkout@v4
+
+      - name: Node.js орнату
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Тәуелділіктерді орнату
+        run: npm ci
+
+      - name: Жобаны құрастыру
+        run: npm run build
+
+      - name: Build нәтижесін сақтау
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-build
+          path: dist/
